@@ -197,17 +197,17 @@ address{font:400 1.3rem/1.5 var(--serif)}
 /* Start na telefonie: krócej, zapis od razu pod listą terminów */
 .caly{display:none}
 @media(max-width:760px){
-  /* tytuł, całe koło, opis, przyciski: wszystko na jednej osi */
-  section.hero .wrap{display:flex;flex-direction:column;gap:22px;padding-block:36px 44px;text-align:center}
+  /* Zdjęcie na górze, kręgi szeroko do krawędzi ekranu, tekst pod nimi */
+  section.hero .wrap{display:flex;flex-direction:column;gap:20px;padding-block:52px 44px;text-align:center}
   .hero .txt{display:contents}
   .hero h1,.hero .lead,.hero .row,.hero .next{position:relative;z-index:1}
-  .hero h1{order:-2}
-  .disc i:nth-child(n+3){display:none}
+  .hero .disc{--d:min(240px,61vw);order:-1;width:var(--d);margin:0 auto calc(var(--d)*.21)}
+  /* zewnętrzne kręgi gasną, zanim dojdą do tytułu */
+  .hero .disc i:nth-child(3){inset:-42%;opacity:.5;-webkit-mask:linear-gradient(#000 45%,transparent 83%);mask:linear-gradient(#000 45%,transparent 83%)}
+  .hero .disc i:nth-child(4){inset:-68%;opacity:.4;-webkit-mask:linear-gradient(#000 40%,transparent 73%);mask:linear-gradient(#000 40%,transparent 73%)}
+  .hero h1{font-size:clamp(2.2rem,10.4vw,3.2rem)}
   .hero .lead{font-size:1.06rem}
-  .hero .row{flex-wrap:nowrap}.hero .row .btn{padding-inline:12px}
-  /* odstęp mieści kręgi także wtedy, gdy animacja je powiększa */
-  .hero .disc{--d:min(210px,56vw);order:-1;width:var(--d);margin:calc(var(--d)*.17) auto}
-  .hero .disc i{inset:-8%}.hero .disc i:nth-child(2){inset:-16%}
+  .hero .row{flex-wrap:nowrap}.hero .row .btn{padding-inline:8px;font-size:clamp(.92rem,4.2vw,1rem)}
 }
 @media(max-width:600px){
   #kalendarz,#kalendarz~.band{padding-block:48px}
