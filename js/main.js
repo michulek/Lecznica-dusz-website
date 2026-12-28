@@ -170,7 +170,7 @@
     });
     $("mapa-pokaz").addEventListener("click", () => {
       const m = document.createElement("iframe");
-      m.src = "https://www.google.com/maps?q=Przejazdowa+10,+42-200+Cz%C4%99stochowa&hl=pl&z=15&output=embed";
+      m.src = "https://www.google.com/maps?q=Przejazdowa+10,+42-280+Cz%C4%99stochowa&hl=pl&z=15&output=embed";
       m.title = "Mapa: ul. Przejazdowa 10, Częstochowa";
       $("mapa").replaceChildren(m);
     });
