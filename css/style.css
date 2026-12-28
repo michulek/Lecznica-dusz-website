@@ -240,6 +240,11 @@ address{font:400 1.3rem/1.5 var(--serif)}
   .steps h3{margin-bottom:6px}
 }
 
+/* Telefon poziomo: menu mieści się na niskim ekranie, w razie potrzeby się przewija */
+@media(max-width:940px) and (max-height:560px){
+  #nav.open{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
+}
+
 footer{background:#2a1232;color:#dccbe2;padding-block:52px 28px}
 footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
 footer img{width:92px;margin-bottom:14px}
