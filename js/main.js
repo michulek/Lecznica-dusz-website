@@ -116,6 +116,11 @@
       draw();
       document.querySelector(`${inMonth ? "#mies" : "#dni"} [data-k="${sel}"]`)?.focus();
     });
+    $("caly").addEventListener("click", (e) => {
+      const all = document.querySelector(".month").classList.toggle("all");
+      e.target.setAttribute("aria-expanded", all);
+      e.target.textContent = all ? "Zwiń kalendarz" : "Pokaż cały kalendarz";
+    });
     $("wstecz").addEventListener("click", () => { shift--; draw(); });
     $("dalej").addEventListener("click", () => { shift++; draw(); });
     draw();
