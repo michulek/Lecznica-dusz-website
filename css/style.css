@@ -197,11 +197,15 @@ address{font:400 1.3rem/1.5 var(--serif)}
 /* Start na telefonie: krócej, zapis od razu pod listą terminów */
 .caly{display:none}
 @media(max-width:600px){
-  section.hero .wrap{gap:44px;padding-top:36px}
-  .hero .txt{gap:20px}
+  /* tytuł, całe koło, opis, przyciski: wszystko na jednej osi */
+  section.hero .wrap{display:flex;flex-direction:column;gap:22px;padding-block:36px 44px;text-align:center}
+  .hero .txt{display:contents}
+  .hero h1,.hero .lead,.hero .row,.hero .next{position:relative;z-index:1}
+  .hero h1{order:-2}
+  .disc i:nth-child(n+3){display:none}
   .hero .lead{font-size:1.06rem}
   .hero .row{flex-wrap:nowrap}.hero .row .btn{padding-inline:12px}
-  .hero .disc{width:min(300px,78%);margin-bottom:-90px}
+  .hero .disc{order:-1;width:min(250px,66vw);margin:22px auto 26px}
   #kalendarz,#kalendarz~.band{padding-block:48px}
   #kalendarz .lead{font-size:1.04rem}
   .cal{gap:18px}
@@ -217,6 +221,15 @@ address{font:400 1.3rem/1.5 var(--serif)}
   #kalendarz~.band .trio h3{font-size:1.28rem;align-self:end}#kalendarz~.band .trio p{margin:6px 0 8px;line-height:1.5}#kalendarz~.band .trio strong{margin:0}
   #kalendarz~.band .arch{width:min(280px,82%);justify-self:center}
   #kalendarz~.band .duo{gap:28px}
+  /* Czym jest dźwiękoterapia: myśl przewodnia, zdjęcie, krótki opis, dwa kafelki */
+  .duo:has(.two){display:flex;flex-direction:column;align-items:stretch}
+  .duo:has(.two) .txt{display:contents}
+  .duo:has(.two) h2{order:-3}
+  .duo:has(.two) .lead{order:-2;margin-top:-10px;font:400 1.25rem/1.45 var(--serif);color:var(--violet)}
+  .duo:has(.two) .arch{order:-1;align-self:center}
+  .duo .two{gap:14px;padding:0;border:0}
+  .two>div{padding:22px;border-radius:20px;background:var(--lav)}
+  .two>div:last-child{background:var(--plum);color:var(--ivory)}
   #kalendarz~.band .steps{gap:30px}
   .steps li{display:grid;grid-template-columns:50px 1fr;column-gap:22px}
   .steps li::before{grid-row:1/3;width:46px;height:46px;margin:4px 0 0 4px;font-size:1.25rem}
